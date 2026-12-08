@@ -15,6 +15,11 @@ Pipeline de datos personal que lleva lo que mide un **Google Pixel Watch** (ejer
 | Visualización      | Dash + Plotly + Dash Bootstrap Components            | [`urban-cycling-analytics/`](urban-cycling-analytics/README.md)                    |
 | Carga histórica    | Scripts Python locales                               | [`ingestion/`](ingestion/)                                                         |
 
+
+## Dashboard
+
+El dashboard por el momento muestra mis viajes en bici por la ciudad, simplemente quiero ver que tanto mejoro con el tiempo y que tan constante soy.
+![dashboard](docs/img/dashboard.png)
 ## Estado
 
 | Componente                                                                                                    | Estado                                                            |
