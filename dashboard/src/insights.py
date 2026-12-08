@@ -24,7 +24,7 @@ def _fmt_pct(x):
     return f"{'+' if x >= 0 else '−'}{abs(x):.0f}%"
 
 
-def build_insights(frame, lo, hi, target, kpi, prev_kpi=None):
+def build_insights(frame, lo, hi, target, kpi, prev_kpi=None, limit=3):
     """Devuelve una lista de (icono, texto) ordenada por relevancia."""
     d = enrich(frame)
     if d.empty:
@@ -50,28 +50,7 @@ def build_insights(frame, lo, hi, target, kpi, prev_kpi=None):
             verb = "subió" if ch > 0 else "bajó"
             out.append(("↗" if ch > 0 else "↘", f"Tu promedio semanal {verb} a {recent:.0f} km (antes {before:.0f} km) en las últimas 4 semanas."))
 
-    # 3. Mejor semana
-    if len(w) and w.distance_km.fillna(0).max() > 0:
-        best = w.loc[w.distance_km.fillna(0).idxmax()]
-        out.append(("★", f"Mejor semana: la del {short_date(best.week_start)}, con {best.distance_km:.0f} km en {int(best.ride_days)} días."))
-
-    # 4. Pausa más larga (semanas consecutivas sin viajes)
-    gap = run = 0
-    gap_end = None
-    for _, r in w.iterrows():
-        run = run + 1 if r.rides == 0 else 0
-        if run > gap:
-            gap, gap_end = run, r.week_start
-    if gap >= 2:
-        gap_start = gap_end - pd.Timedelta(weeks=gap - 1)
-        out.append(("‖", f"Pausa más larga: {gap} semanas sin rodar ({short_date(gap_start)} – {short_date(gap_end + pd.Timedelta(days=6))})."))
-
-    # 5. Meta y racha
-    if kpi["complete_weeks"]:
-        streak_txt = f"racha actual de {kpi['current_streak']} semana{'s' if kpi['current_streak'] != 1 else ''}" if kpi["current_streak"] else "sin racha activa"
-        out.append(("◎", f"Cumpliste la meta de {target} días en {kpi['goal_weeks']} de {kpi['complete_weeks']} semanas completas; {streak_txt}."))
-
-    # 6. Franja del día dominante y la más rápida
+    # 3. Franja del día dominante y la más rápida
     by = d.groupby("time_of_day").agg(km=("distance_km", "sum"), act=("active_duration_min", lambda s: s[d.loc[s.index, "speed_kmh"].notna()].sum()),
                                       kmv=("distance_km", lambda s: s[d.loc[s.index, "speed_kmh"].notna()].sum()))
     if len(by) >= 2 and by.km.sum() > 0:
@@ -83,4 +62,25 @@ def build_insights(frame, lo, hi, target, kpi, prev_kpi=None):
             fast = by.speed.idxmax()
             msg += f"; ruedas más rápido {WHEN.get(fast, fast.lower())} ({by.speed.max():.1f} km/h)"
         out.append(("◐", msg + "."))
-    return out[:5]
+
+    # 4. Mejor semana
+    if len(w) and w.distance_km.fillna(0).max() > 0:
+        best = w.loc[w.distance_km.fillna(0).idxmax()]
+        out.append(("★", f"Mejor semana: la del {short_date(best.week_start)}, con {best.distance_km:.0f} km en {int(best.ride_days)} días."))
+
+    # 5. Pausa más larga (semanas consecutivas sin viajes)
+    gap = run = 0
+    gap_end = None
+    for _, r in w.iterrows():
+        run = run + 1 if r.rides == 0 else 0
+        if run > gap:
+            gap, gap_end = run, r.week_start
+    if gap >= 2:
+        gap_start = gap_end - pd.Timedelta(weeks=gap - 1)
+        out.append(("‖", f"Pausa más larga: {gap} semanas sin rodar ({short_date(gap_start)} – {short_date(gap_end + pd.Timedelta(days=6))})."))
+
+    # 6. Meta y racha (respaldo cuando faltan otros insights)
+    if kpi["complete_weeks"]:
+        streak_txt = f"racha actual de {kpi['current_streak']} semana{'s' if kpi['current_streak'] != 1 else ''}" if kpi["current_streak"] else "sin racha activa"
+        out.append(("◎", f"Cumpliste la meta de {target} días en {kpi['goal_weeks']} de {kpi['complete_weeks']} semanas completas; {streak_txt}."))
+    return out[:limit]

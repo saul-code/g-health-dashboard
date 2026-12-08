@@ -13,10 +13,8 @@ Dashboard de viajes manuales de bicicleta con Dash, Plotly y Dash Bootstrap Comp
 
 | Pestaña | Pregunta que responde |
 |---|---|
-| Resumen | ¿Cuánto rodé y cómo voy vs el periodo anterior? KPIs con variación, insights, distancia semanal con meta y promedio móvil, franja y día de la semana. |
-| Constancia | ¿Soy constante? Cumplimiento de meta por semana, calendario de actividad diario, rachas. |
-| Rendimiento | ¿Voy más rápido? Velocidad semanal vs promedio, distancia vs velocidad, FC vs velocidad (últimos 28 días resaltados), récords. |
-| Viajes | ¿Cómo son mis viajes? Distribución de distancia y duración con mediana, tabla filtrable. |
+| Resumen | ¿Cuánto rodé y qué tan constante fui? 5 KPIs con variación, hasta 3 insights, distancia semanal con cumplimiento de meta y promedio móvil, y calendario diario de actividad. |
+| Rendimiento y viajes | ¿Voy más rápido y cómo fueron mis recorridos? 5 KPIs de ritmo/esfuerzo/distancia media, velocidad semanal vs promedio, FC vs velocidad (últimos 28 días resaltados), Top 3 récords y tabla filtrable de viajes. |
 
 ## Indicadores
 
@@ -29,7 +27,7 @@ Solo entran filas con `tracking_mode` igual a `manual` después de quitar espaci
 | Distancia total / media / máxima | Suma, media y máximo de distancias positivas medidas, en km. Faltantes permanecen nulos. |
 | Velocidad de viaje | `distance_km / (active_duration_min / 60)` cuando ambos valores son positivos; de otro modo, NaN. |
 | Velocidad global o semanal | `SUM(distance_km) / (SUM(active_duration_min) / 60)` sobre pares válidos; no se promedian velocidades de viajes. |
-| Tiempo activo | Suma en Overview y media por viaje en Performance/Mobility, en minutos. |
+| Tiempo activo | Suma en Resumen y media por viaje en Rendimiento y viajes, en horas o minutos. |
 | FC promedio | Media ponderada por duración activa positiva cuando existen pesos; si no, media de las observaciones disponibles, en bpm. Es una tendencia exploratoria. |
 | P75 de distancia | Percentil 75 de distancias por viaje; la serie mensual calcula el percentil por mes. |
 | Cumplimiento | Semanas completas lunes–domingo con al menos la meta de días activos / semanas completas evaluadas. Las semanas vacías cuentan en el denominador. |
