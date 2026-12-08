@@ -1,0 +1,7 @@
+/data/*.csv
+!/data/cycling_data.csv
+/data/*.marker
+.env
+.venv/
+__pycache__/
+.pytest_cache/

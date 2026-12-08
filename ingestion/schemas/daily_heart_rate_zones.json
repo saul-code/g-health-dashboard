@@ -1,0 +1,34 @@
+[
+  {
+    "name": "timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "zones",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "fields": [
+      {
+        "name": "zone_type",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "min_bpm",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "max_bpm",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  {
+    "name": "data_source",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

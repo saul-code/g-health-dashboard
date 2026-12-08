@@ -1,0 +1,47 @@
+[
+  {
+    "name": "sleep_log_entry_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "overall_score",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "composition_score",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "revitalization_score",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "duration_score",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "deep_sleep_in_minutes",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "resting_heart_rate",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "restlessness",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  }
+]

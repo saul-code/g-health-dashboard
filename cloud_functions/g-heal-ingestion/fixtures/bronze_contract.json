@@ -1,0 +1,1538 @@
+{
+  "raw_cardio_acwr": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "ratio",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "label",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/cardio_acwr/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/cardio_acwr/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_cardio_load": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "workout",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "background",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "total",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/cardio_load/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/cardio_load/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_daily_heart_rate_zones": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "zones",
+        "type": "RECORD",
+        "mode": "REPEATED",
+        "fields": [
+          {
+            "name": "zone_type",
+            "type": "STRING",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "min_bpm",
+            "type": "INTEGER",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "max_bpm",
+            "type": "INTEGER",
+            "mode": "NULLABLE"
+          }
+        ]
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/daily_heart_rate_zones/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/daily_heart_rate_zones/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_daily_hrv": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "average_heart_rate_variability_milliseconds",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "non_rem_heart_rate_beats_per_minute",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "entropy",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "deep_sleep_root_mean_square_of_successive_differences_milliseconds",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/daily_hrv/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/daily_hrv/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_daily_readiness": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "score",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "type",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "readiness_level",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "sleep_readiness",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "heart_rate_variability_readiness",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "resting_heart_rate_readiness",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/daily_readiness/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/daily_readiness/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_daily_respiratory_rate": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "breaths_per_minute",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/daily_respiratory_rate/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/daily_respiratory_rate/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_daily_resting_heart_rate": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "beats_per_minute",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/daily_resting_heart_rate/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/daily_resting_heart_rate/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_daily_spo2": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "average_percentage",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "lower_bound_percentage",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "upper_bound_percentage",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "baseline_percentage",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "standard_deviation_percentage",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/daily_spo2/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/daily_spo2/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_exercise": {
+    "schema": [
+      {
+        "name": "activeDuration",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "activeZoneMinutes",
+        "type": "RECORD",
+        "mode": "NULLABLE",
+        "fields": [
+          {
+            "name": "minutesInHeartRateZones",
+            "type": "RECORD",
+            "mode": "REPEATED",
+            "fields": [
+              {
+                "name": "minuteMultiplier",
+                "type": "INTEGER",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "minutes",
+                "type": "INTEGER",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "order",
+                "type": "INTEGER",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "type",
+                "type": "STRING",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "zoneName",
+                "type": "STRING",
+                "mode": "NULLABLE"
+              }
+            ]
+          },
+          {
+            "name": "totalMinutes",
+            "type": "INTEGER",
+            "mode": "NULLABLE"
+          }
+        ]
+      },
+      {
+        "name": "activityLevel",
+        "type": "RECORD",
+        "mode": "REPEATED",
+        "fields": [
+          {
+            "name": "minutes",
+            "type": "INTEGER",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "mode": "NULLABLE"
+          }
+        ]
+      },
+      {
+        "name": "activityName",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "activityTypeId",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "averageHeartRate",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "calories",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "distance",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "distanceUnit",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "duration",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "elevationGain",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "hasActiveZoneMinutes",
+        "type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "hasGps",
+        "type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "heartRateZones",
+        "type": "RECORD",
+        "mode": "REPEATED",
+        "fields": [
+          {
+            "name": "caloriesOut",
+            "type": "FLOAT",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "max",
+            "type": "INTEGER",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "min",
+            "type": "INTEGER",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "minutes",
+            "type": "INTEGER",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "mode": "NULLABLE"
+          }
+        ]
+      },
+      {
+        "name": "lastModified",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "logId",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "logType",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "manualValuesSpecified",
+        "type": "RECORD",
+        "mode": "NULLABLE",
+        "fields": [
+          {
+            "name": "calories",
+            "type": "BOOLEAN",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "distance",
+            "type": "BOOLEAN",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "steps",
+            "type": "BOOLEAN",
+            "mode": "NULLABLE"
+          }
+        ]
+      },
+      {
+        "name": "originalDuration",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "originalStartTime",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "pace",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "poolLength",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "poolLengthUnit",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "shouldFetchDetails",
+        "type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "source",
+        "type": "RECORD",
+        "mode": "NULLABLE",
+        "fields": [
+          {
+            "name": "id",
+            "type": "STRING",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "name",
+            "type": "STRING",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "trackerFeatures",
+            "type": "STRING",
+            "mode": "REPEATED"
+          },
+          {
+            "name": "type",
+            "type": "STRING",
+            "mode": "NULLABLE"
+          },
+          {
+            "name": "url",
+            "type": "STRING",
+            "mode": "NULLABLE"
+          }
+        ]
+      },
+      {
+        "name": "speed",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "startTime",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "steps",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "swimLengths",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tcxLink",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/exercise/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/exercise/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_exercise_details": {
+    "schema": [
+      {
+        "name": "exercise_id",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "exercise_start",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "exercise_end",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "utc_offset",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "exercise_created",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "exercise_last_updated",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "activity_name",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "log_type",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "pool_length",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "pool_length_unit",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "intervals",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "distance_units",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_total_calories",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_total_steps",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_total_distance_mm",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_total_altitude_mm",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_avg_heart_rate",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_peak_heart_rate",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_avg_pace_mm_per_second",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_avg_speed_mm_per_second",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_peak_speed_mm_per_second",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_auto_stride_run_mm",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_auto_stride_walk_mm",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_swim_lengths",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_pool_length",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_pool_length_unit",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tracker_cardio_load",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "manually_logged_total_calories",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "manually_logged_total_steps",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "manually_logged_total_distance_mm",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "manually_logged_pool_length",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "manually_logged_pool_length_unit",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "events",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "activity_type_probabilities",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "autodetected_confirmed",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "autodetected_start_timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "autodetected_end_timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "autodetected_utc_offset",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "autodetected_activity_name",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "autodetected_sensor_based_activity_name",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "deletion_reason",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "activity_label",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "suggested_start_timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "suggested_end_timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "reconciliation_status",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "location_metadata",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/exercise_details/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/exercise_details/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_gps_location": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "latitude",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "longitude",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "altitude",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/gps_location/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/gps_location/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_heart_rate_exercise": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "beats_per_minute",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "exercise_id",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/heart_rate_exercise/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/heart_rate_exercise/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_live_pace": {
+    "schema": [
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "steps",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "distance_millimeters",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "altitude_gain_millimeters",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "data_source",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/live_pace/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/live_pace/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_sleep": {
+    "schema": [
+      {
+        "name": "dateOfSleep",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "duration",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "efficiency",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "endTime",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "infoCode",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "levels",
+        "type": "RECORD",
+        "mode": "NULLABLE",
+        "fields": [
+          {
+            "name": "data",
+            "type": "RECORD",
+            "mode": "REPEATED",
+            "fields": [
+              {
+                "name": "dateTime",
+                "type": "STRING",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "level",
+                "type": "STRING",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "seconds",
+                "type": "INTEGER",
+                "mode": "NULLABLE"
+              }
+            ]
+          },
+          {
+            "name": "shortData",
+            "type": "RECORD",
+            "mode": "REPEATED",
+            "fields": [
+              {
+                "name": "dateTime",
+                "type": "STRING",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "level",
+                "type": "STRING",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "seconds",
+                "type": "INTEGER",
+                "mode": "NULLABLE"
+              }
+            ]
+          },
+          {
+            "name": "summary",
+            "type": "RECORD",
+            "mode": "NULLABLE",
+            "fields": [
+              {
+                "name": "asleep",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                  {
+                    "name": "count",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "minutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  }
+                ]
+              },
+              {
+                "name": "awake",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                  {
+                    "name": "count",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "minutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  }
+                ]
+              },
+              {
+                "name": "deep",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                  {
+                    "name": "count",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "minutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "thirtyDayAvgMinutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  }
+                ]
+              },
+              {
+                "name": "light",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                  {
+                    "name": "count",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "minutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "thirtyDayAvgMinutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  }
+                ]
+              },
+              {
+                "name": "rem",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                  {
+                    "name": "count",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "minutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "thirtyDayAvgMinutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  }
+                ]
+              },
+              {
+                "name": "restless",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                  {
+                    "name": "count",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "minutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  }
+                ]
+              },
+              {
+                "name": "wake",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                  {
+                    "name": "count",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "minutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  },
+                  {
+                    "name": "thirtyDayAvgMinutes",
+                    "type": "INTEGER",
+                    "mode": "NULLABLE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "logId",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "logType",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "mainSleep",
+        "type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "minutesAfterWakeup",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "minutesAsleep",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "minutesAwake",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "minutesToFallAsleep",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "startTime",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "timeInBed",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "type",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/sleep/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/sleep/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  },
+  "raw_sleep_score": {
+    "schema": [
+      {
+        "name": "sleep_log_entry_id",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "timestamp",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "overall_score",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "composition_score",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "revitalization_score",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "duration_score",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "deep_sleep_in_minutes",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "resting_heart_rate",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "restlessness",
+        "type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "month",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ],
+    "external": {
+      "sourceUris": [
+        "gs://raw_fit_healt/sleep_score/*"
+      ],
+      "sourceFormat": "NEWLINE_DELIMITED_JSON",
+      "ignoreUnknownValues": true,
+      "hivePartitioningOptions": {
+        "mode": "CUSTOM",
+        "sourceUriPrefix": "gs://raw_fit_healt/sleep_score/{year:INTEGER}/{month:STRING}",
+        "fields": [
+          "year",
+          "month"
+        ]
+      }
+    }
+  }
+}

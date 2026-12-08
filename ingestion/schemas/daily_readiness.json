@@ -1,0 +1,42 @@
+[
+  {
+    "name": "timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "score",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "type",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "readiness_level",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "sleep_readiness",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "heart_rate_variability_readiness",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "resting_heart_rate_readiness",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "data_source",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

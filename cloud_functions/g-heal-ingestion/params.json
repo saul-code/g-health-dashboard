@@ -1,0 +1,24 @@
+{
+  "gcp": {
+    "project_id": "proyecto-personal-454101",
+    "secret_id": "health-api-oauth",
+    "bucket_name": "raw_fit_healt"
+  },
+  "request": {
+    "lookback_days": 16,
+    "timezone": "America/Mexico_City",
+    "datasets": [
+      "daily_hrv",
+      "daily_resting_heart_rate",
+      "daily_respiratory_rate",
+      "daily_spo2",
+      "daily_heart_rate_zones",
+      "exercise",
+      "exercise_details",
+      "heart_rate_exercise",
+      "sleep",
+      "gps_location"
+    ],
+    "dry_run": false
+  }
+}

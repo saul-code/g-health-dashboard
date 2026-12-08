@@ -1,0 +1,27 @@
+[
+  {
+    "name": "timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "steps",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "distance_millimeters",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "altitude_gain_millimeters",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "data_source",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

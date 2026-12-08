@@ -1,0 +1,32 @@
+[
+  {
+    "name": "timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "average_heart_rate_variability_milliseconds",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "non_rem_heart_rate_beats_per_minute",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "entropy",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "deep_sleep_root_mean_square_of_successive_differences_milliseconds",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "data_source",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

@@ -1,0 +1,7 @@
+# Excluir todo excepto los tres archivos del despliegue.
+*
+# El empaquetador ZIP de Cloud Functions debe poder recorrer la raíz (.).
+!.
+!/main.py
+!/requirements.txt
+!/params.json

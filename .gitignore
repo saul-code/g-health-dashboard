@@ -17,3 +17,22 @@ client_secret_*.json
 /exercise_data
 /graphify-out
 /sleep_data
+
+# Python / herramientas
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.df-credentials.json
+
+# Repo aparte (github.com/saul-code/dataform-gcp)
+/dataform-gcp/
+
+# Configuración local de asistentes AI (rutas locales)
+/.claude/
+/ClAUDE.md
+/CLAUDE.md
+/GEMINI.md
+
+# Restos locales
+cloud_functions/g-heal-ingestion/.params.json

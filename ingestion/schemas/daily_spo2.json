@@ -1,0 +1,37 @@
+[
+  {
+    "name": "timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "average_percentage",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "lower_bound_percentage",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "upper_bound_percentage",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "baseline_percentage",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "standard_deviation_percentage",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "data_source",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

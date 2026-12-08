@@ -1,0 +1,232 @@
+[
+  {
+    "name": "exercise_id",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "exercise_start",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "exercise_end",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "utc_offset",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "exercise_created",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "exercise_last_updated",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "activity_name",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "log_type",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "pool_length",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "pool_length_unit",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "intervals",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "distance_units",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_total_calories",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_total_steps",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_total_distance_mm",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_total_altitude_mm",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_avg_heart_rate",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_peak_heart_rate",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_avg_pace_mm_per_second",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_avg_speed_mm_per_second",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_peak_speed_mm_per_second",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_auto_stride_run_mm",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_auto_stride_walk_mm",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_swim_lengths",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_pool_length",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_pool_length_unit",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "tracker_cardio_load",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "manually_logged_total_calories",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "manually_logged_total_steps",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "manually_logged_total_distance_mm",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "manually_logged_pool_length",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "manually_logged_pool_length_unit",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "events",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "activity_type_probabilities",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "autodetected_confirmed",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "autodetected_start_timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "autodetected_end_timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "autodetected_utc_offset",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "autodetected_activity_name",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "autodetected_sensor_based_activity_name",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "deletion_reason",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "activity_label",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "suggested_start_timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "suggested_end_timestamp",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "reconciliation_status",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "location_metadata",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]
